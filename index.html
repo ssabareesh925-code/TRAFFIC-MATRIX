@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="Traffic Matrix - Matrix-based intelligent traffic flow optimisation and simulation.">
+  <title>TRAFFIC MATRIX | Intelligent Traffic Optimisation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <a href="#overview" class="brand">
+      <div class="brand-icon">T<span>M</span></div>
+      <div>
+        <strong>TRAFFIC<span class="cyan">.</span></strong>
+        <small>MATRIX INTELLIGENCE</small>
+      </div>
+    </a>
+
+    <div class="side-label">WORKSPACE</div>
+
+    <nav class="navigation">
+      <a href="#overview" class="nav-link active">◈ <span>Overview</span></a>
+      <a href="#intersection" class="nav-link">⌖ <span>Traffic Monitor</span></a>
+      <a href="#matrix" class="nav-link">▦ <span>Matrix Engine</span></a>
+      <a href="#optimisation" class="nav-link">⌁ <span>Optimisation</span></a>
+      <a href="#simulation" class="nav-link">◉ <span>Simulation</span></a>
+    </nav>
+
+    <div class="side-label">INFORMATION</div>
+
+    <nav class="navigation">
+      <a href="#methodology" class="nav-link">⌘ <span>Methodology</span></a>
+      <a href="#about" class="nav-link">ⓘ <span>About Project</span></a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="system-indicator">
+        <span class="live-dot"></span>
+        <div>
+          <strong>SYSTEM READY</strong>
+          <small>Simulation environment</small>
+        </div>
+      </div>
+      <div class="developer-mini">DEVELOPED BY<br><strong>SABARISH P</strong></div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+      <div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
+      <div class="top-status"><span class="live-dot"></span> OPERATIONAL</div>
+      <div class="profile">SP</div>
+    </header>
+
+    <div class="page-content">
+
+      <!-- HERO -->
+      <section class="hero" id="overview">
+        <div class="hero-content">
+          <div class="eyebrow"><span></span> INTELLIGENT TRANSPORTATION SYSTEM</div>
+          <h1>Optimising Traffic.<br><span>One Matrix at a Time.</span></h1>
+          <p>
+            Transform traffic density into intelligent signal decisions
+            using matrix mathematics, computational analysis and
+            real-time simulation.
+          </p>
+          <div class="hero-actions">
+            <a href="#intersection" class="btn-primary">Explore Traffic <span>↗</span></a>
+            <a href="#matrix" class="btn-secondary">View Matrix ▦</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="visual-orbit orbit-one"></div>
+          <div class="visual-orbit orbit-two"></div>
+          <div class="visual-center">TM</div>
+          <div class="visual-node node-one">N</div>
+          <div class="visual-node node-two">E</div>
+          <div class="visual-node node-three">S</div>
+          <div class="visual-node node-four">W</div>
+          <div class="visual-caption">MATRIX<br>INTELLIGENCE</div>
+        </div>
+        <div class="hero-index">TM / 001 — TRAFFIC ANALYTICS</div>
+      </section>
+
+      <!-- STATISTICS -->
+      <section class="section" id="intersection">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">TRAFFIC OVERVIEW</div>
+            <h2>Intersection Analytics</h2>
+            <p>Current traffic conditions across four directions.</p>
+          </div>
+          <span class="section-tag">LIVE SIMULATION</span>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-top"><span>VEHICLES</span><span>◈</span></div>
+            <div class="stat-value" id="totalVehicles">420</div>
+            <div class="stat-description">Total vehicle demand</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>BUSIEST ROAD</span><span>⌁</span></div>
+            <div class="stat-value" id="busiestRoad">NORTH</div>
+            <div class="stat-description">Highest traffic density</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>AVERAGE DENSITY</span><span>▦</span></div>
+            <div class="stat-value" id="averageDensity">105</div>
+            <div class="stat-description">Vehicles per direction</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>OPTIMISATION</span><span>◎</span></div>
+            <div class="stat-value" id="optimisationStatus">READY</div>
+            <div class="stat-description">Signal calculation status</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TRAFFIC INPUT -->
+      <section class="section">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">TRAFFIC DATA INPUT</div>
+            <h2>Intersection Control</h2>
+            <p>Enter the number of vehicles approaching each direction.</p>
+          </div>
+          <span class="section-tag">INPUT MODULE</span>
+        </div>
+
+        <div class="panel input-panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Traffic Demand Configuration</h3>
+              <p>Vehicle count for a common observation interval</p>
+            </div>
+            <button class="btn-text" id="sampleBtn">↻ Load Sample Data</button>
+          </div>
+
+          <form id="trafficForm">
+            <div class="input-grid">
+              <label class="traffic-input">
+                <span class="direction-icon north">↑</span>
+                <span>NORTH ROAD</span>
+                <input type="number" id="northInput" min="0" max="10000" value="150" required>
+                <small>Vehicles</small>
+              </label>
+              <label class="traffic-input">
+                <span class="direction-icon east">→</span>
+                <span>EAST ROAD</span>
+                <input type="number" id="eastInput" min="0" max="10000" value="90" required>
+                <small>Vehicles</small>
+              </label>
+              <label class="traffic-input">
+                <span class="direction-icon south">↓</span>
+                <span>SOUTH ROAD</span>
+                <input type="number" id="southInput" min="0" max="10000" value="120" required>
+                <small>Vehicles</small>
+              </label>
+              <label class="traffic-input">
+                <span class="direction-icon west">←</span>
+                <span>WEST ROAD</span>
+                <input type="number" id="westInput" min="0" max="10000" value="60" required>
+                <small>Vehicles</small>
+              </label>
+            </div>
+            <div class="form-actions">
+              <span class="input-note">Maximum 10,000 vehicles per direction.</span>
+              <button type="submit" class="btn-primary">Analyse Traffic <span>↗</span></button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- TRAFFIC VISUALISATION -->
+      <section class="section">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">VISUAL MONITORING</div>
+            <h2>Traffic Distribution</h2>
+            <p>Vehicle distribution across the four approaching roads.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h3>Traffic Density Analysis</h3>
+            <span class="section-tag">VEHICLE COUNT</span>
+          </div>
+          <div id="trafficBars" class="traffic-bars">
+            <div class="bar-row"><span>NORTH</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><strong>150</strong></div>
+            <div class="bar-row"><span>EAST</span><div class="bar-track"><div class="bar-fill" style="width:60%"></div></div><strong>90</strong></div>
+            <div class="bar-row"><span>SOUTH</span><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div><strong>120</strong></div>
+            <div class="bar-row"><span>WEST</span><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div><strong>60</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MATRIX ENGINE -->
+      <section class="section" id="matrix">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">MATHEMATICAL ENGINE</div>
+            <h2>Traffic Matrix</h2>
+            <p>Representing traffic demand through matrix operations.</p>
+          </div>
+          <span class="section-tag">4 × 4 MATRIX</span>
+        </div>
+
+        <div class="matrix-grid">
+          <div class="panel matrix-panel">
+            <div class="panel-heading">
+              <h3>Demand Matrix D</h3>
+              <span class="matrix-symbol">D</span>
+            </div>
+            <p class="matrix-description">Diagonal demand representation</p>
+            <div id="demandMatrix" class="matrix-display">
+              <div class="matrix-bracket">150&nbsp; 0&nbsp; 0&nbsp; 0<br>0&nbsp; 90&nbsp; 0&nbsp; 0<br>0&nbsp; 0&nbsp; 120&nbsp; 0<br>0&nbsp; 0&nbsp; 0&nbsp; 60</div>
+            </div>
+          </div>
+
+          <div class="panel matrix-panel">
+            <div class="panel-heading">
+              <h3>Signal Matrix S</h3>
+              <span class="matrix-symbol">S</span>
+            </div>
+            <p class="matrix-description">Optimised signal time allocation</p>
+            <div id="signalMatrix" class="matrix-display">
+              <div class="matrix-placeholder">Run optimisation to generate</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel formula-panel">
+          <div class="eyebrow">MATHEMATICAL MODEL</div>
+          <div class="formula">Gᵢ = (Dᵢ / ΣD) × T</div>
+          <p>Gᵢ = Green signal time for road i · Dᵢ = Traffic demand · T = Total available green time</p>
+        </div>
+      </section>
+
+      <!-- OPTIMISATION -->
+      <section class="section" id="optimisation">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">INTELLIGENT ALLOCATION</div>
+            <h2>Signal Optimisation</h2>
+            <p>Calculate proportional green signal durations from traffic demand.</p>
+          </div>
+          <span class="section-tag">ALGORITHM</span>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Signal Time Allocation</h3>
+              <p>Set the total green time available per cycle.</p>
+            </div>
+          </div>
+
+          <div class="optimisation-controls">
+            <label>
+              TOTAL GREEN TIME
+              <div class="time-input">
+                <input type="number" id="cycleInput" min="20" max="600" value="120">
+                <span>SECONDS</span>
+              </div>
+            </label>
+            <button class="btn-primary" id="optimiseBtn">Calculate Optimum <span>↗</span></button>
+          </div>
+
+          <div id="signalResults" class="signal-results">
+            <div class="empty-state">Signal allocation will appear here after optimisation.</div>
+          </div>
+
+          <div class="result-summary" id="resultSummary">
+            <span>OPTIMISATION RESULT</span>
+            <strong id="resultText">Awaiting calculation</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- SIMULATION -->
+      <section class="section" id="simulation">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">COMPUTATIONAL SIMULATION</div>
+            <h2>Traffic Simulation</h2>
+            <p>Compare the original signal allocation with the optimised allocation.</p>
+          </div>
+          <span class="section-tag">SIMULATION LAB</span>
+        </div>
+
+        <div class="panel simulation-panel">
+          <div class="simulation-header">
+            <div>
+              <h3>Intersection Simulation</h3>
+              <p>Illustrative four-direction traffic model</p>
+            </div>
+            <span class="simulation-status" id="simulationStatus">STANDBY</span>
+          </div>
+
+          <div class="intersection">
+            <div class="road road-vertical"></div>
+            <div class="road road-horizontal"></div>
+            <div class="crossing"></div>
+            <div class="road-label road-n">NORTH</div>
+            <div class="road-label road-e">EAST</div>
+            <div class="road-label road-s">SOUTH</div>
+            <div class="road-label road-w">WEST</div>
+            <div class="signal signal-n" id="signalNorth"></div>
+            <div class="signal signal-e" id="signalEast"></div>
+            <div class="signal signal-s" id="signalSouth"></div>
+            <div class="signal signal-w" id="signalWest"></div>
+            <div class="intersection-center">TM</div>
+          </div>
+
+          <div class="simulation-controls">
+            <button class="btn-primary" id="startSimulation">▶ Run Simulation</button>
+            <button class="btn-secondary" id="stopSimulation">Ⅱ Stop</button>
+            <button class="btn-text" id="resetSimulation">↻ Reset</button>
+          </div>
+
+          <div class="simulation-output" id="simulationOutput">
+            Run the simulation to observe the optimised signal sequence.
+          </div>
+        </div>
+      </section>
+
+      <!-- METHODOLOGY -->
+      <section class="section" id="methodology">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">MATHEMATICAL FOUNDATION</div>
+            <h2>Methodology</h2>
+            <p>The mathematics behind intelligent traffic allocation.</p>
+          </div>
+        </div>
+
+        <div class="method-grid">
+          <article class="method-card">
+            <span>01</span>
+            <h3>Matrix Representation</h3>
+            <p>Traffic demand is stored in a diagonal matrix, representing vehicle counts for four directions.</p>
+          </article>
+          <article class="method-card">
+            <span>02</span>
+            <h3>Demand Calculation</h3>
+            <p>Total demand is calculated by summing the vehicle counts from all four directions.</p>
+          </article>
+          <article class="method-card">
+            <span>03</span>
+            <h3>Proportional Allocation</h3>
+            <p>Green signal duration is calculated using each road's proportion of total traffic demand.</p>
+          </article>
+          <article class="method-card">
+            <span>04</span>
+            <h3>Performance Evaluation</h3>
+            <p>Signal allocation is simulated to demonstrate how demand-based scheduling can distribute green time.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="section" id="about">
+        <div class="about-panel">
+          <div>
+            <div class="eyebrow">ABOUT THE PROJECT</div>
+            <h2>Mathematics.<br><span>Applied to Reality.</span></h2>
+            <p>
+              Traffic Matrix is an engineering mathematics project
+              demonstrating the application of matrix operations
+              in intelligent transportation and traffic flow
+              management.
+            </p>
+          </div>
+          <div class="about-details">
+            <div><span>PROJECT</span><strong>Traffic Flow Optimisation Using Matrices</strong></div>
+            <div><span>DEVELOPED BY</span><strong>Sabarish P</strong></div>
+            <div><span>DEPARTMENT</span><strong>Information Technology</strong></div>
+            <div><span>INSTITUTION</span><strong>Nehru Institute of Technology</strong></div>
+            <div><span>TECHNOLOGY</span><strong>HTML · CSS · JavaScript</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div><strong>TRAFFIC<span class="cyan">.</span>MATRIX</strong><p>Intelligent Traffic Flow Optimisation</p></div>
+        <div>DESIGNED & DEVELOPED BY SABARISH P<br>© 2026 · ENGINEERING MATHEMATICS PROJECT</div>
+      </footer>
+
+    </div>
+  </main>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
